@@ -7,7 +7,9 @@
 
 
 
-
+# November 22, 2026
+* Started **SQL Injection** on TryHackMe (completed core SQL building blocks task covering comment truncation `-- `/`#`, `UNION` query chaining, `LIKE`/`LIMIT`, `group_concat()`, and metadata enumeration via `information_schema`). Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 21, 2026
 * Completed **Content Discovery (Subdomain & Virtual Host Enumeration via `gobuster dns` and `gobuster vhost`)** on TryHackMe, configuring local `dnsmasq`/`/etc/hosts` resolution and filtering baseline response sizes with `--exclude-length`. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#content-discovery--tryhackme-writeup).

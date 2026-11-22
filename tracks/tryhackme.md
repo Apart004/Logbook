@@ -6,7 +6,41 @@
 
 
 
+## SQL Injection — TryHackMe Writeup
+**Date:** November 22, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Web Application Security / Exploitation
 
+### Summary
+Reviewed core MySQL language features used to construct and chain SQL injection payloads—specifically comment truncation (`-- `, `#`), multi-query result merging (`UNION`), wildcard pattern matching (`LIKE`), row slicing (`LIMIT`), string aggregation (`group_concat()`, `CONCAT()`), and database schema enumeration via `information_schema`.
+
+**Tools / Artifacts:** MySQL Syntax, Web Browser / SQLi Lab Target
+
+---
+
+### Task: Core SQL Building Blocks for Injection
+> What SQL statement combines results from two SELECT queries into one result set?  
+> What built-in database contains metadata about all other databases, tables, and columns in MySQL?
+
+Before crafting live injection payloads, I mapped out how specific SQL operators alter query execution when injected into unsanitized inputs:
+- **Comments (`-- `, `#`, `/* */`):** Truncate trailing query logic (like `AND password='secret'`) after injecting an authentication bypass (`admin'-- `).
+- **Result Merging (`UNION`):** Appends an attacker-controlled `SELECT` query onto the original query—requiring an exact match in column count and compatible data types.
+- **Metadata Discovery (`information_schema`):** Built-in system database in MySQL/MariaDB/PostgreSQL; querying `information_schema.tables` (`table_schema`, `table_name`) and `information_schema.columns` (`table_name`, `column_name`) maps the entire database schema before dumping data with `group_concat()` and `LIMIT`.
+
+```sql
+-- Truncating trailing password verification
+SELECT * FROM users WHERE username='admin'-- ' AND password='secret';
+
+-- Enumerating table & column metadata via information_schema
+SELECT table_schema, table_name FROM information_schema.tables;
+SELECT group_concat(username, ':', password SEPARATOR '<br>') FROM users;
+```
+
+**Answers:** `UNION` | `information_schema`
+
+---
+
+### Key Takeaways / Hardening
+- Every `UNION SELECT` payload must match the exact column count of the original query, and `group_concat()` collapses multi-row dumps into a single output cell when the application only renders one result row.
+- **Hardening:** Eliminate string-concatenated SQL queries in favor of parameterized queries (prepared statements), enforce least-privilege database accounts so the web app user cannot read `information_schema` across unrelated schemas, and deploy WAF rules to flag `UNION SELECT` and comment-truncation patterns.
 
 ### Subdomain & Virtual Host Enumeration (`gobuster dns` & `gobuster vhost`)
 > Apart from `dns` and `-w`, which shorthand flag is required for `dns` mode?  
