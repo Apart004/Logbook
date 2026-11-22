@@ -4,7 +4,24 @@
 
 
 
+### Task: SQL Injection Mechanics, Categories & Detection
+> What character is commonly used as a first test when probing for SQL Injection?  
+> What type of SQL Injection returns results directly in the web page?
 
+After covering core SQL syntax, I broke down how SQL injection occurs when applications directly concatenate untrusted input (via URL parameters, form fields, cookies, or HTTP headers) into raw query strings rather than using parameterized statements—allowing payloads like `?id=1 OR 1=1--` to override `WHERE` logic and expose private records.
+
+I mapped out the three feedback channels and initial detection probes:
+- **In-Band SQLi:** Results or database errors come straight back in the HTTP response (Error-Based and Union-Based).
+- **Blind SQLi:** No query output or error text is shown; inferred through login behavior (Auth Bypass), page content differences (Boolean-Based), or `SLEEP()` latency (Time-Based).
+- **Out-of-Band SQLi:** Forces the database server to trigger external network callbacks (such as DNS lookups) to exfiltrate data asynchronously.
+- **Initial Probing:** Injecting a single quote (`'`), double quote (`"`), comment terminator (`;--`), or tautology (`OR 1=1`) across user-controlled inputs to check for syntax errors or altered response behavior.
+
+```sql
+-- Vulnerable string concatenation
+SELECT * FROM articles WHERE id = 1 OR 1=1-- AND public = 1;
+```
+
+**Answers:** `'` | `In-Band SQL Injection`
 
 ## SQL Injection — TryHackMe Writeup
 **Date:** November 22, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Web Application Security / Exploitation

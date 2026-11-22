@@ -5,7 +5,9 @@
 
 
 
-
+# November 23, 2026
+* Continued **SQL Injection** on TryHackMe (completed SQLi categories—In-Band, Blind, Out-of-Band—and single-quote/tautology detection fundamentals). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 22, 2026
 * Started **SQL Injection** on TryHackMe (completed core SQL building blocks task covering comment truncation `-- `/`#`, `UNION` query chaining, `LIKE`/`LIMIT`, `group_concat()`, and metadata enumeration via `information_schema`). Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
