@@ -2,7 +2,28 @@
 
 
 
+### Task: Blind SQL Injection (Boolean-Based & Time-Based)
+> Covered Boolean-Based Blind SQLi (binary true/false content/JSON signals) and Time-Based Blind SQLi (`SLEEP()` / `WAITFOR DELAY` latency inference), mapping to Levels 3 & 4 of the practical walkthrough.
 
+When an application suppresses query output and error messages, I have to extract data one character at a time by asking the database true/false questions and watching for indirect feedback:
+- **Boolean-Based Blind SQLi:** Relies on two-state responses—such as `{"taken":true}` vs. `{"taken":false}` on a username-availability endpoint (`?username=admin`). Injecting a `UNION SELECT` with `WHERE database() LIKE 'a%'` lets me brute-force the database name, `information_schema.tables`, `information_schema.columns`, and row values character by character whenever the response flips to `true`.
+- **Time-Based Blind SQLi:** Used when the HTTP response looks completely identical regardless of input (such as injecting via the `Referrer` header). Wrapping `SLEEP(5)` inside a conditional `UNION SELECT` forces MySQL to pause only when the `LIKE` guess evaluates to true (`WAITFOR DELAY '0:0:5'` on MSSQL). Using a 5–10 second delay and verifying each hit twice prevents network jitter from causing false positives.
+
+```sql
+-- Boolean-Based: confirm injection & enumerate database name character-by-character
+admin123' UNION SELECT 1,2,3 WHERE database() LIKE '%';--
+admin123' UNION SELECT 1,2,3 WHERE database() LIKE 's%';--
+
+-- Enumerating table names via information_schema
+admin123' UNION SELECT 1,2,3 FROM information_schema.tables WHERE table_schema = 'db_name' AND table_name LIKE 'a%';--
+
+-- Time-Based: match column count first, then infer characters via SLEEP() delay
+admin123' UNION SELECT SLEEP(5),2 WHERE database() LIKE 's%';--
+```
+
+**Notes:**
+- **Boolean-Based:** Use when true vs. false queries produce distinct page content or JSON flags.
+- **Time-Based:** Use when responses are completely static; fall back to Out-of-Band (DNS/HTTP callbacks) if `SLEEP()` is blocked or latency makes timing unreliable.
 
 ### Task: SQL Injection Mechanics, Categories & Detection
 > What character is commonly used as a first test when probing for SQL Injection?  

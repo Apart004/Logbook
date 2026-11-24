@@ -3,7 +3,9 @@
 
 
 
-
+# November 24, 2026
+* Continued **SQL Injection** on TryHackMe (completed Blind SQL Injection task covering character-by-character extraction via Boolean-Based `LIKE` responses and Time-Based `SLEEP()` latency inference). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 23, 2026
 * Continued **SQL Injection** on TryHackMe (completed SQLi categories—In-Band, Blind, Out-of-Band—and single-quote/tautology detection fundamentals). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
