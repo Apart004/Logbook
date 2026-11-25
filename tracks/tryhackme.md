@@ -2,6 +2,55 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Task: SQL Injection Defences & Remediation
+> What is the primary and most effective defence against SQL Injection?
+
+To close out the defensive side of SQL Injection, I ranked the core remediation controls from primary root-cause fixes down to defense-in-depth layers:
+- **Prepared Statements (Parameterised Queries):** The definitive fix. By defining query templates with placeholders (`?` in PHP PDO, `%s` in Python DB-API) and passing user input separately as bound parameters, the database engine treats input strictly as literal data—preventing characters like `' OR 1=1--` from ever altering the SQL syntax tree.
+- **Input Validation (Allowlisting):** Enforcing strict type/format checks (e.g., `ctype_digit()` for numeric IDs) before input reaches the database layer. Allowlisting beats blocklisting (`'` or `--`), which attackers routinely bypass via encoding or alternate syntax.
+- **Escaping User Input:** Backslash-escaping special characters (`'` → `\'`) as a legacy fallback when queries cannot be refactored, though fragile due to engine-specific escaping rules.
+- **Principle of Least Privilege:** Restricting the web application's database user to only required operations (`SELECT` on specific tables) and never connecting as `root` or `sa` to limit blast radius.
+- **Web Application Firewalls (WAFs):** Blocking known exploit signatures (`UNION SELECT`, `information_schema`) at the perimeter as an extra layer, never as a substitute for parameterized code.
+
+```php
+// Vulnerable string concatenation
+$query = "SELECT * FROM users WHERE username='" . $_POST['username'] . "'";
+
+// Remediated with PHP PDO Prepared Statement
+$stmt = $pdo->prepare("SELECT * FROM users WHERE username = ?");
+$stmt->execute([$_POST['username']]);
+```
+
+```python
+# Remediated with Python parameterized query
+cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+```
+
+**Answer:** `Prepared Statements (Parameterised Queries)`
+
+---
+
+### Key Takeaways / Hardening
+- Parameterized queries are the only control that structurally eliminates SQL injection at the parser level; input allowlisting, least-privilege DB accounts, and WAF rules serve as defense-in-depth layers around them.
+
 ### Task: Blind SQL Injection (Boolean-Based & Time-Based)
 > Covered Boolean-Based Blind SQLi (binary true/false content/JSON signals) and Time-Based Blind SQLi (`SLEEP()` / `WAITFOR DELAY` latency inference), mapping to Levels 3 & 4 of the practical walkthrough.
 

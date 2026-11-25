@@ -3,6 +3,37 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# November 25, 2026
+* Completed **SQL Injection (Defences & Remediation — Prepared Statements, Input Allowlisting, Least Privilege & WAFs)** on TryHackMe. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
+
 # November 24, 2026
 * Continued **SQL Injection** on TryHackMe (completed Blind SQL Injection task covering character-by-character extraction via Boolean-Based `LIKE` responses and Time-Based `SLEEP()` latency inference). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
 * Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
