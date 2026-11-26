@@ -28,7 +28,9 @@
 
 
 
-
+# November 26, 2026
+* Completed **SQL Injection (Task 9 — Practical 4-Level Lab Walkthrough)** on TryHackMe, executing Union-Based credential extraction, login authentication bypass, Boolean-Based Blind enumeration (`admin:3845`), and Time-Based Blind `SLEEP()` extraction via the `Referrer` header (`admin:4961`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 25, 2026
 * Completed **SQL Injection (Defences & Remediation — Prepared Statements, Input Allowlisting, Least Privilege & WAFs)** on TryHackMe. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).
