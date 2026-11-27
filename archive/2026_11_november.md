@@ -26,7 +26,9 @@
 
 
 
-
+# November 27, 2026
+* Started **Cross-Site Request Forgery (CSRF)** on TryHackMe (completed introductory task covering browser-to-application trust abuse, automatic session cookie inclusion, and 3-step CSRF execution flow). Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#cross-site-request-forgery-csrf--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 26, 2026
 * Completed **SQL Injection (Task 9 — Practical 4-Level Lab Walkthrough)** on TryHackMe, executing Union-Based credential extraction, login authentication bypass, Boolean-Based Blind enumeration (`admin:3845`), and Time-Based Blind `SLEEP()` extraction via the `Referrer` header (`admin:4961`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#sql-injection--tryhackme-writeup).

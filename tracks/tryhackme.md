@@ -16,7 +16,35 @@
 
 
 
+## Cross-Site Request Forgery (CSRF) — TryHackMe Writeup
+**Date:** November 27, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Web Application Security / Client-Side Attacks
 
+### Summary
+Reviewed the foundational mechanics of Cross-Site Request Forgery (CSRF), focusing on how attackers abuse implicit browser-to-server trust and automatic session cookie transmission to execute unauthorized state-changing requests on behalf of an authenticated victim.
+
+**Tools / Artifacts:** Web Browser, HTTP Session Cookies
+
+---
+
+### Task: CSRF Overview & Attack Mechanics
+> What relationship between the browser and the web application does a CSRF attack abuse?  
+> What does the browser automatically include with requests after login?
+
+Unlike credential-stealing attacks, CSRF exploits the implicit **trust** relationship a web application places in an authenticated user's browser. Once a user logs in and receives a session cookie, the browser automatically attaches those **cookies** to every subsequent request sent to that origin—even when triggered silently by an external malicious webpage (via hidden forms, image tags, or forged cross-origin requests). Because the server only checks for a valid session cookie without verifying request origin or user intent, it processes unauthorized state-changing actions (email resets, password changes, financial transfers).
+
+```text
+1. Victim authenticates to target app -> Browser stores session cookie
+2. Victim visits attacker-controlled page -> Page triggers forged request to target app
+3. Browser automatically attaches session cookie -> Server executes action as victim
+```
+
+**Answers:** `trust` | `cookies`
+
+---
+
+### Key Takeaways / Hardening
+- Automatic cookie transmission means authentication alone does not prove user intent on state-changing endpoints (`POST`/`PUT`/`DELETE` or state-modifying `GET` routes).
+- **Hardening:** Enforce unpredictable, per-session **Anti-CSRF tokens** on state-changing requests, configure session cookies with `SameSite=Strict` or `SameSite=Lax`, and validate `Origin` / `Referer` headers on sensitive endpoints.
 
 ### Task 9: Practical Lab Walkthrough (Levels 1–4 Exploitation)
 > What is the flag after completing Level 1?  
