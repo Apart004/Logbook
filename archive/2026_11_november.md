@@ -24,7 +24,9 @@
 
 
 
-
+# November 28, 2026
+* Continued **Cross-Site Request Forgery (CSRF)** on TryHackMe (completed feature identification task covering state-changing request triage and why `POST` methods alone do not prevent CSRF). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#cross-site-request-forgery-csrf--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 27, 2026
 * Started **Cross-Site Request Forgery (CSRF)** on TryHackMe (completed introductory task covering browser-to-application trust abuse, automatic session cookie inclusion, and 3-step CSRF execution flow). Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#cross-site-request-forgery-csrf--tryhackme-writeup).

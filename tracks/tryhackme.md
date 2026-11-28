@@ -14,7 +14,14 @@
 
 
 
+### Task: Identifying Vulnerable Features & State-Changing Requests (`GET` vs. `POST`)
+> What HTTP request method do many developers incorrectly believe prevents CSRF?
 
+Before crafting cross-site exploit payloads against the StaffHub portal, I analyzed how to triage an application's attack surface for CSRF flaws—filtering out passive read operations and isolating state-changing requests (such as email updates, password resets, or role/setting modifications) that lack origin verification or per-session Anti-CSRF tokens.
+
+A key takeaway is that relying on `POST` instead of `GET` provides zero protection against CSRF. While `GET`-based state changes can be triggered effortlessly via `<img>` tags or crafted links, `POST` endpoints are equally vulnerable to auto-submitting hidden HTML `<form>` elements or cross-origin `fetch`/XHR requests whenever the server fails to validate request origin or a cryptographic CSRF token.
+
+**Answer:** `POST`
 
 ## Cross-Site Request Forgery (CSRF) — TryHackMe Writeup
 **Date:** November 27, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Web Application Security / Client-Side Attacks
