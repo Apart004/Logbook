@@ -22,7 +22,9 @@
 
 
 
-
+# November 29, 2026
+* Completed **Cross-Site Request Forgery (CSRF — Practical StaffHub Exploitation)** on TryHackMe, hosting an auto-submitting cross-origin `POST` form (`settings.html`) to hijack authenticated email updates (`THM{Got_The_Evil_Email001}`, `THM{My_Special_Email007}`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#cross-site-request-forgery-csrf--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # November 28, 2026
 * Continued **Cross-Site Request Forgery (CSRF)** on TryHackMe (completed feature identification task covering state-changing request triage and why `POST` methods alone do not prevent CSRF). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#cross-site-request-forgery-csrf--tryhackme-writeup).

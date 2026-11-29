@@ -12,7 +12,22 @@
 
 
 
+### Task: Practical CSRF Exploitation (StaffHub Email Update)
+> What is the flag value after updating the email to `attacker@evilmail.thm`?  
+> What is the flag value after updating the email to `special@evilmail.thm`?
 
+Logged into the StaffHub employee portal (`http://staffhub.thm:8080` as `user:user`) and inspected the account settings form (`update_email.php`), confirming that the `POST` request sends only the `email` parameter with no Anti-CSRF token or origin check. Hosted an auto-submitting hidden HTML `<form>` (`settings.html` under `/var/www/html` on port 81) that silently submits the forged `POST` request via JavaScript when visited in the same authenticated browser session, updating the email to `attacker@evilmail.thm` and `special@evilmail.thm` to capture both flags.
+
+```html
+<form action="[http://staffhub.thm:8080/update_email.php](http://staffhub.thm:8080/update_email.php)" method="POST" id="attack">
+  <input type="hidden" name="email" value="attacker@evilmail.thm">
+</form>
+<script>document.getElementById("attack").submit();</script>
+```
+
+**Answers:**
+- **Flag 1 (`attacker@evilmail.thm`):** `THM{Got_The_Evil_Email001}`
+- **Flag 2 (`special@evilmail.thm`):** `THM{My_Special_Email007}`
 
 ### Task: Identifying Vulnerable Features & State-Changing Requests (`GET` vs. `POST`)
 > What HTTP request method do many developers incorrectly believe prevents CSRF?
