@@ -10,7 +10,27 @@
 
 
 
+### Task: Weak CSRF Token Bypass & Image-Based Exploitation (StaffHub Role Demotion)
+> What is the flag value after demoting the user from admin to staff? Visit the dashboard page to get the flag.  
+> In the above example, what is the name of the encoding scheme used by the developer for encoding CSRF tokens?
 
+Inspected the "Update Role" form source on StaffHub (`http://staffhub.thm:8080`) and discovered that the hidden `csrf_token` field (`YWRtaW4=`) was not cryptographically random—it was simply the `base64`-encoded string of the user's current role (`admin`). Because the token generation scheme was predictable and reversible, I crafted a malicious HTML page (`role.html` under `/var/www/html` on port 81) embedding an `<img>` element with an `onmouseover` JavaScript redirect to `http://staffhub.thm:8080/update_role.php?role=staff&csrf_token=YWRtaW4=`. Triggering the hover event inside the authenticated browser session forged the state-changing `GET` request with the valid token and session cookie, demoting the user from `admin` to `staff` and revealing the flag on the dashboard.
+
+```html
+<img src="[http://staffhub.thm:8080/one.png](http://staffhub.thm:8080/one.png)"
+     onmouseover="window.location='[http://staffhub.thm:8080/update_role.php?role=staff&csrf_token=YWRtaW4=](http://staffhub.thm:8080/update_role.php?role=staff&csrf_token=YWRtaW4=)'"
+     width="400">
+```
+
+**Answers:**
+- **Dashboard Flag:** `THM{Weak_CSRF_Role_001}`
+- **Encoding Scheme:** `base64`
+
+---
+
+### Key Takeaways / Hardening
+- Encoding predictable user attributes (like `base64("admin")`) provides zero CSRF security; anti-CSRF tokens must be generated using a cryptographically secure pseudo-random number generator (CSPRNG), bound to the user's active server-side session, and invalidated upon use.
+- **Hardening:** Never execute state-changing operations (such as role modifications) over `GET` requests, pair CSPRNG CSRF tokens with `SameSite=Strict` session cookies, and verify `Origin`/`Referer` headers on all state-mutating endpoints.
 
 ### Task: Practical CSRF Exploitation (StaffHub Email Update)
 > What is the flag value after updating the email to `attacker@evilmail.thm`?  
