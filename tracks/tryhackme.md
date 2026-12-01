@@ -8,7 +8,32 @@
 
 
 
+## Vulnerability Databases & Standardization — TryHackMe Writeup
+**Date:** December 1, 2026 | **Path:** SOC Level 1 | **Category:** Vulnerability Management / Threat Intelligence
 
+### Summary
+Reviewed the standardized building blocks used across vulnerability databases to uniquely identify, score, classify, and map affected software: `CVE`, `CVSS`, `CPE`, `CWE`, and `CNA`, along with the distinction between technical severity and environmental business risk.
+
+**Tools / Artifacts:** CVE, CVSS, CPE, CWE, CNA
+
+---
+
+### Task: Vulnerability Database Building Blocks & Severity vs. Risk
+> What classification system groups vulnerabilities based on their root cause?  
+> Which standardised naming scheme is used to identify affected vendors, products, and versions precisely?
+
+To standardize vulnerability triage across scanners and advisories, vulnerability entries rely on structured metadata fields:
+- **CVE (Common Vulnerabilities and Exposures):** Unique identifier assigned by authorized **CNAs (CVE Numbering Authorities)** (e.g., Microsoft, MITRE) to track a specific flaw consistently across tools (`CVE-2021-44228`).
+- **CVSS (Common Vulnerability Scoring System):** Numerical score reflecting exploitability and technical impact (e.g., `9.8` Critical).
+- **CPE (Common Platform Enumeration):** Standardized naming format specifying the exact vendor, product, and affected software version rather than broad product names.
+- **CWE (Common Weakness Enumeration):** Root-cause weakness taxonomy grouping flaws by underlying bug class (e.g., `CWE-94` for Improper Control of Generation of Code) regardless of vendor.
+
+**Answers:** `CWE` | `CPE`
+
+---
+
+### Key Takeaways / Hardening
+- **Severity vs. Risk:** CVSS measures static technical severity, whereas real-world remediation priority depends on environmental **risk** (asset exposure, network segmentation, and business criticality)—meaning a medium-severity flaw on an internet-facing production host can outrank a critical flaw on an isolated test box.
 
 ### Task: Weak CSRF Token Bypass & Image-Based Exploitation (StaffHub Role Demotion)
 > What is the flag value after demoting the user from admin to staff? Visit the dashboard page to get the flag.  
