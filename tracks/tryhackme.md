@@ -6,7 +6,18 @@
 
 
 
+### Task: National Vulnerability Database (NVD) Enrichment & CVE Triage
+> Which vulnerability database enriches CVE entries with structured CPE mappings and tagged exploit references?  
+> Using the NVD, what is the CVSS v3.1 base score assigned to CVE-2021-44228?
 
+Inspected how NIST's **National Vulnerability Database (NVD)** builds on the baseline CVE List by enriching raw CVE records with standardized **CVSS** severity metrics, structured **CPE** affected software configurations, **CWE** root-cause mappings, and tagged external references (`Exploit`, `Patch`, `Vendor Advisory`). Walked through `CVE-2025-67501` (WeGIA SQL injection in `/html/matPat/editar_categoria.php` via `id_categoria`, mapped to `CWE-89`, with a CNA CVSS v4.0 score of `9.4` Critical and affected CPE ranges `< 3.5.5`) and queried `CVE-2021-44228` (Log4Shell) to verify its `10.0` CVSS v3.1 base score.
+
+**Answers:** `National Vulnerability Database` (`NVD`) | `10.0`
+
+---
+
+### Key Takeaways / Hardening
+- While `CVE.org` uniquely tracks vulnerability disclosures, vulnerability scanners and SOC prioritization workflows rely on the **NVD** for standardized CPE version matching, multi-source CVSS vectors, and tagged patch/exploit advisories.
 
 ## Vulnerability Databases & Standardization — TryHackMe Writeup
 **Date:** December 1, 2026 | **Path:** SOC Level 1 | **Category:** Vulnerability Management / Threat Intelligence
