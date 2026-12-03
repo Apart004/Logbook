@@ -4,7 +4,18 @@
 
 
 
+### Task: Exploit-Focused Databases (ExploitDB) & PoC Metadata Analysis
+> What is the EDB-ID associated with `CVE-2025-59342`?  
+> What is the author's name for the exploit with `CVE-2025-59342`?
 
+Contrasted identification/scoring repositories (`CVE.org` and NIST's `NVD`) with exploit-focused databases (**ExploitDB**), vendor security advisories (authoritative patches and upgrade paths), and regional/community CERT feeds. Queried ExploitDB (`exploit-db.com`) for `CVE-2025-10327` (`RPi-Jukebox-RFID 2.8.0 - Remote Command Execution`, `EDB-ID: 52468`) and `CVE-2025-59342` to inspect exploit metadata fields (`EDB-ID`, author attribution, exploit type `WEBAPPS`, platform, `EDB Verified` status, and PoC source code).
+
+**Answers:** `52472` | `Mohammed Idrees Banyamer`
+
+---
+
+### Key Takeaways / Hardening
+- While the CVE List and NVD define *what* a vulnerability is and *how severe* it scores, ExploitDB provides verified Proof-of-Concept (PoC) payloads that show *how* the flaw is weaponized in practice—useful for validating detection signatures and prioritizing patches when public PoCs exist.
 
 ### Task: National Vulnerability Database (NVD) Enrichment & CVE Triage
 > Which vulnerability database enriches CVE entries with structured CPE mappings and tagged exploit references?  
@@ -17,7 +28,7 @@ Inspected how NIST's **National Vulnerability Database (NVD)** builds on the bas
 ---
 
 ### Key Takeaways / Hardening
-- While `CVE.org` uniquely tracks vulnerability disclosures, vulnerability scanners and SOC prioritization workflows rely on the **NVD** for standardized CPE version matching, multi-source CVSS vectors, and tagged patch/exploit advisories.
+- While `CVE.org` uniquely tracks vulnerability disclosures, vulnerability scanners and SOC prioritization workflows rely on the **NVD** for standardized CPE version matching, multi-source CVSS vectors, and tagged patch/exploit advisories.s
 
 ## Vulnerability Databases & Standardization — TryHackMe Writeup
 **Date:** December 1, 2026 | **Path:** SOC Level 1 | **Category:** Vulnerability Management / Threat Intelligence
