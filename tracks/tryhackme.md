@@ -2,7 +2,36 @@
 
 
 
+## Vulnerability Assessment & Scanning Fundamentals — TryHackMe Writeup
+**Date:** December 4, 2026 | **Path:** SOC Level 1 | **Category:** Vulnerability Management / Scanning
 
+### Summary
+Reviewed foundational vulnerability assessment terminology—distinguishing system misconfigurations from code-level software vulnerabilities, mapping CVEs and `0–10` CVSS severity scores, and contrasting network, web application, and host-based vulnerability scanners alongside standard report outputs.
+
+**Tools / Artifacts:** Network Scanners, Web Application Scanners, Host-Based Scanners, CVE, CVSS
+
+---
+
+### Task: Core Vulnerability Assessment Terminology & Scanner Types
+> What is the maximum range for a CVSS score?  
+> What is a scanner called that examines devices on a network to identify open ports and running services?
+
+Before running practical vulnerability scans, I mapped out the core terminology and scanner architectures used to identify and report exposure:
+- **Core Concepts:**
+  - **Vulnerability / Software Vulnerability:** A weakness in system design, configuration, or application logic that allows unauthorized access or unintended behavior requiring vendor patches.
+  - **Misconfiguration:** Security gaps caused by insecure defaults, overly permissive access controls, or missing hardening (e.g., weak passwords or exposed services).
+  - **CVE & CVSS:** Unique tracking IDs (`CVE`) paired with standardized `0–10` severity scores (`CVSS`) reflecting exploitability and technical impact.
+- **Scanner Categories:**
+  - **Network Scanner:** Probes networked hosts to enumerate open ports, running services, and external exposure points.
+  - **Web Application Scanner:** Inspects the HTTP/HTTPS layer for outdated web components, weak configurations, and injection/input flaws.
+  - **Host-Based Scanner:** Runs locally on an endpoint to audit missing OS/application patches, installed software versions, and internal configuration settings.
+
+**Answers:** `10` | `Network Scanner`
+
+---
+
+### Key Takeaways / Hardening
+- Effective vulnerability coverage requires combining external **Network** and **Web Application** scans with authenticated **Host-Based** audits so both perimeter exposure and internal missing patches are captured in scanning reports (severity, service versions, mapped CVEs, and remediation guidance).
 
 ### Task: Exploit-Focused Databases (ExploitDB) & PoC Metadata Analysis
 > What is the EDB-ID associated with `CVE-2025-59342`?  

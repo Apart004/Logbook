@@ -1,6 +1,22 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+# December 4, 2026
+* Completed **Vulnerability Assessment & Scanning (Core Terminology — CVSS Scale, Misconfigurations vs. Software Flaws & Scanner Types)** on TryHackMe. Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 2].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 2].
+
 # December 3, 2026
 * Completed **Vulnerability Databases (Exploit-Focused Databases — ExploitDB & `CVE-2025-59342` PoC Metadata Triage)** on TryHackMe. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-databases--standardization--tryhackme-writeup)[cite: 2].
 * Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 2].
