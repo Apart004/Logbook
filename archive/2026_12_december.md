@@ -11,7 +11,9 @@
 
 
 
-
+# December 5, 2026
+* Completed **Vulnerability Assessment & Scanning (Practical Nmap Scanning & NSE Vulnerability Detection)** on TryHackMe, enumerating open services (`vsftpd 3.0.5`, `OpenSSH 9.6p1`, `WebSockify`, `VNC`, `Apache 2.4.58`) and confirming anonymous FTP access (`FTP code 230`) via `--script=ftp-anon`. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 2].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 2].
 
 # December 4, 2026
 * Completed **Vulnerability Assessment & Scanning (Core Terminology — CVSS Scale, Misconfigurations vs. Software Flaws & Scanner Types)** on TryHackMe. Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 2].

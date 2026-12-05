@@ -1,6 +1,36 @@
 
 
+### Task: Practical Nmap Scanning & NSE Vulnerability Detection
+> What is the FTP port number on the lab machine?  
+> What service is running on port 80 on the lab machine?  
+> What is the name of the scripting engine that allows Nmap to run specialised scripts written in Lua to extend its functionality?
 
+Progressed through a structured four-step Nmap enumeration workflow against the lab target (`MACHINE_IP`) to map exposed network services and test for misconfigurations:
+- **Host Discovery (`nmap -sn MACHINE_IP`):** Confirmed the target host was online (`Host is up`) without sending port probes.
+- **Port & Service Version Enumeration (`nmap -sV MACHINE_IP`):** Identified five open TCP ports and banners—FTP on `21/tcp` (`vsftpd 3.0.5`), SSH on `22/tcp` (`OpenSSH 9.6p1`), HTTP on `80/tcp` (`WebSockify Python/3.12.3`), VNC on `5901/tcp` (protocol `3.8`), and HTTP on `8080/tcp` (`Apache httpd 2.4.58`).
+- **Aggressive Scan (`nmap -A MACHINE_IP`):** Combined OS detection, version probing, traceroute, and default NSE scripts—revealing SSH host keys, `AtlasNews` on port `8080` (`PHPSESSID` missing the `HttpOnly` flag), and anonymous FTP access.
+- **NSE Vulnerability Check (`nmap --script=ftp-anon -p21 MACHINE_IP`):** Leveraged the **Nmap Scripting Engine (NSE)** (Lua-based automation framework) to confirm `Anonymous FTP login allowed (FTP code 230)` on port `21`.
+
+```bash
+nmap -sn MACHINE_IP
+nmap -sV MACHINE_IP
+nmap -A MACHINE_IP
+nmap --script=ftp-anon -p21 MACHINE_IP
+```
+
+```text
+PORT   STATE SERVICE
+21/tcp open  ftp
+|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
+```
+
+**Answers:** `21` | `WebSockify` | `Nmap Scripting Engine`
+
+---
+
+### Key Takeaways / Hardening
+- Escalating scans cleanly from host discovery (`-sn`) to service detection (`-sV`) and targeted NSE scripts (`--script=ftp-anon`) isolates high-risk misconfigurations (unauthenticated FTP, missing `HttpOnly` session cookie flags) without drowning in raw scan noise.
+- **Hardening:** Disable anonymous FTP authentication (`anonymous_enable=NO` in `vsftpd.conf`), set the `HttpOnly` flag on `PHPSESSID` session cookies, and restrict management services like VNC (`5901/tcp`) behind firewall ACLs or SSH tunnels.
 
 ## Vulnerability Assessment & Scanning Fundamentals — TryHackMe Writeup
 **Date:** December 4, 2026 | **Path:** SOC Level 1 | **Category:** Vulnerability Management / Scanning
