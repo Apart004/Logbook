@@ -1,5 +1,54 @@
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Task: Web Server Vulnerability Scanning with Nikto
+> What is the Apache Server version?  
+> Per the Nikto report, which flag is missing from the cookie in the web app?  
+> What is the name of the directory with directory listing enabled?  
+> What is the parameter vulnerable to RFI?
+
+Executed an unauthenticated web server configuration audit against `http://MACHINE_IP:8080` using **Nikto** (`nikto -h http://MACHINE_IP:8080`), scanning 6,544 checks and isolating 7 web server misconfigurations and exposure points:
+- **Server Banner Disclosure:** `Apache/2.4.58 (Ubuntu)` exposed exact version details.
+- **Session Cookie Hardening:** `PHPSESSID` lacked the `httponly` flag, leaving session cookies readable via client-side JavaScript (XSS session hijacking risk).
+- **Missing Security Headers & Dangerous Methods:** Absent `X-Frame-Options` anti-clickjacking header and enabled `DEBUG` HTTP verb.
+- **Sensitive Endpoints & Directory Indexing:** Exposed `/server-status` (`OSVDB-561`), `/info.php` running `phpinfo()` (`OSVDB-3233`), unrestricted directory listing on `/static/` (`OSVDB-3268`), and a potential Remote File Inclusion (RFI) vector via the `file` parameter (`/info.php?file=`).
+
+```bash
+nikto -h http://MACHINE_IP:8080
+```
+
+```text
++ Server: Apache/2.4.58 (Ubuntu)
++ Cookie PHPSESSID created without the httponly flag
++ The anti-clickjacking X-Frame-Options header is not present.
++ OSVDB-3268: /static/: Directory indexing found.
++ OSVDB-5292: /info.php?file=[http://cirt.net/rfiinc.txt](http://cirt.net/rfiinc.txt)?
+```
+
+**Answers:** `2.4.58` | `httponly` | `/static/` (`static`) | `file`
+
+---
+
+### Key Takeaways / Hardening
+- **Hardening:** Suppress version banners (`ServerTokens Prod`, `ServerSignature Off`), enforce `HttpOnly` and `Secure` flags on `PHPSESSID`, set `X-Frame-Options: DENY` (or CSP `frame-ancestors`), disable directory indexing (`Options -Indexes`), delete diagnostic `phpinfo()` scripts in production, and strictly allowlist local file paths instead of passing URLs to `file` parameters.
+
 ### Task: Practical Nmap Scanning & NSE Vulnerability Detection
 > What is the FTP port number on the lab machine?  
 > What service is running on port 80 on the lab machine?  
