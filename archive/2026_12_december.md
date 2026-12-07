@@ -7,7 +7,9 @@
 
 
 
-
+# December 7, 2026
+* Completed **Vulnerability Assessment & Scanning (OpenVAS / Greenbone Security Assistant)** on TryHackMe, analyzing the `MyTarget` scan report (`Ubuntu 24.04`) across the Results and CVEs tabs (`phpinfo()` exposure `5.3`, Anonymous FTP `CVE-1999-0497`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold.
 
 # December 6, 2026
 * Completed **Vulnerability Assessment & Scanning (Web Server Vulnerability Scanning with Nikto)** on TryHackMe, scanning `http://MACHINE_IP:8080` to uncover `Apache/2.4.58` banner disclosure, missing `HttpOnly` cookie flags, `/static/` directory indexing, and an RFI vector in `/info.php?file=`. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 2].

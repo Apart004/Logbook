@@ -15,7 +15,23 @@
 
 
 
+### Task: Comprehensive Vulnerability Scanning with OpenVAS (Greenbone Security Assistant)
+> What is the severity number for the vulnerability `phpinfo() Output Reporting (HTTP)`?  
+> What is the CVE value associated with `Anonymous FTP Login Reporting`?  
+> What is the target Operating System?
 
+Explored **OpenVAS** via the Greenbone Security Assistant web interface (`http://127.0.0.1:9392`), configuring scan targets (`Configuration > Targets`) and scan tasks (`Scans > Tasks`) before reviewing the pre-scanned `MyTarget` report under `Scans > Reports` across both the **Results** and **CVEs** tabs:
+- **Host & OS Fingerprinting:** Identified the target host operating system as `Ubuntu 24.04` alongside open network/web ports (`21/tcp`, `8080/tcp`).
+- **Results Tab Triage:** Reviewed prioritized vulnerability findings including `phpinfo() Output Reporting (HTTP)` (CVSS severity score `5.3`), anonymous FTP access, missing cookie security flags, and ICMP timestamp disclosure.
+- **CVEs Tab Mapping:** Correlated detected misconfigurations directly to published CVE entries, mapping `Anonymous FTP Login Reporting` to `CVE-1999-0497`.
+
+**Answers:** `5.3` | `CVE-1999-0497` | `Ubuntu 24.04`
+
+---
+
+### Key Takeaways / Hardening
+- Unlike single-layer tools such as Nmap (network/service discovery) or Nikto (web server configuration checks), **OpenVAS** combines authenticated and unauthenticated host, service, and web checks into a centralized CVE-mapped risk report.
+- **Hardening:** Disable anonymous FTP login (`anonymous_enable=NO` in `vsftpd.conf`), remove public `phpinfo()` scripts in production environments, and filter ICMP timestamp requests (`iptables` / host firewall) to prevent OS clock/uptime fingerprinting.
 
 
 ### Task: Web Server Vulnerability Scanning with Nikto
