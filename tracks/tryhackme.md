@@ -13,7 +13,19 @@
 
 
 
+### Task: Vulnerability Scanning Best Practices & Operational Hygiene
+> I have understood the best practices for using vulnerability scanning tools.
 
+Wrapped up the **Vulnerability Assessment & Scanning** module by consolidating operational best practices for running safe, accurate, and repeatable scans across production environments:
+- **Start Light & Scan Smart:** Begin with non-intrusive discovery probes and schedule resource-intensive scans during off-peak maintenance windows to avoid disrupting production services.
+- **Match Tooling to Scope:** Pair specialized tools to each assessment layer—`Nmap` for network/service discovery, `Nikto` for web server configuration checks, and `OpenVAS` for deep host- and CVE-level vulnerability analysis.
+- **Credentialed Visibility & Feed Hygiene:** Keep vulnerability feeds and scanner engines updated for newly disclosed CVEs, and run authenticated (credentialed) scans whenever authorized to catch missing local patches and internal misconfigurations.
+- **Manual Verification & Baseline Tracking:** Manually validate high-severity findings to filter out false positives, and archive scan reports over time to track remediation progress and detect regressions.
+
+---
+
+### Key Takeaways / Hardening
+- Automated vulnerability scanners are noisy and prone to false positives if run blindly; combining lightweight phased discovery, credentialed host checks, manual verification, and longitudinal report comparisons turns raw scan output into reliable risk reduction.
 
 ### Task: Comprehensive Vulnerability Scanning with OpenVAS (Greenbone Security Assistant)
 > What is the severity number for the vulnerability `phpinfo() Output Reporting (HTTP)`?  

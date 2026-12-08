@@ -5,7 +5,9 @@
 
 
 
-
+# December 8, 2026
+* Completed **Vulnerability Assessment & Scanning (Best Practices & Operational Hygiene — 100%)** on TryHackMe, wrapping up phased scanning workflows, credentialed visibility, feed updates, manual false-positive verification, and baseline report comparisons[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 # December 7, 2026
 * Completed **Vulnerability Assessment & Scanning (OpenVAS / Greenbone Security Assistant)** on TryHackMe, analyzing the `MyTarget` scan report (`Ubuntu 24.04`) across the Results and CVEs tabs (`phpinfo()` exposure `5.3`, Anonymous FTP `CVE-1999-0497`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup).
