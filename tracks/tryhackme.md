@@ -11,7 +11,36 @@
 
 
 
+## Metasploit Framework Fundamentals — TryHackMe Writeup
+**Date:** December 9, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Exploitation Frameworks
 
+### Summary
+Reviewed Metasploit's core exploitation chain (`Vulnerability` → `Exploit` → `Payload`), its seven modular categories (`Exploits`, `Auxiliary`, `Payloads`, `Post-Exploitation`, `Encoders`, `NOPs`, and `Evasion`), and how to distinguish single (inline) vs. staged payloads from their module path separators.
+
+**Tools / Artifacts:** Metasploit Framework (`msfconsole`)
+
+---
+
+### Task: Core Exploitation Concepts, Module Categories & Payload Naming
+> What is the name of the code that takes advantage of a flaw on the target system?  
+> What is the name of the code that runs on the target system after a successful exploit?
+
+Before running modules against Stratford Systems' vulnerable Apache server, I mapped out Metasploit's architecture and naming conventions:
+- **The Exploit Chain:**
+  - **Vulnerability:** Underlying design, coding, or configuration weakness on the target.
+  - **Exploit:** Code engineered to target and trigger that specific flaw.
+  - **Payload:** Code executed on the target once the exploit succeeds (e.g., spawning a reverse shell or adding an account).
+- **Seven Module Categories:** `Exploits` (over 2,600 flaw-triggering modules), `Auxiliary` (scanners, fuzzers, sniffers, and brute-forcers), `Payloads` (nearly 1,700 post-exploitation code modules), `Post` (post-access enumeration, hash dumping, pivoting), `Encoders` (data transformation like `x86/shikata_ga_nai` for bad-character removal—not reliable AV evasion), `NOPs` (`0x90` sled padding for buffer overflows), and `Evasion` (targeted bypasses for controls like Windows Defender or AppLocker).
+- **Singles vs. Staged Payloads:**
+  - **Singles (`_` separator):** Self-contained inline payloads (e.g., `windows/x64/shell_reverse_tcp`) delivered in one piece—larger footprint, higher reliability.
+  - **Stagers & Stages (`/` separator):** Lightweight stager establishes a connection first, then pulls down the larger stage (e.g., `linux/x86/meterpreter/reverse_tcp`)—smaller initial footprint, requires a stable link.
+
+**Answers:** `Exploit` | `Payload`
+
+---
+
+### Key Takeaways / Hardening
+- Checking the final separator (`_` vs. `/`) in `<platform>/<architecture>/<payload_type><separator><connection_method>` immediately reveals whether a payload is self-contained (stageless) or requires a multi-stage callback download, and encoders should never be mistaken for modern EDR/AV encryption.
 
 ### Task: Vulnerability Scanning Best Practices & Operational Hygiene
 > I have understood the best practices for using vulnerability scanning tools.
