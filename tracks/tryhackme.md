@@ -9,7 +9,15 @@
 
 
 
+### Task: Payload Types & Path Naming Conventions (Singles vs. Staged)
+> What type of payload is self-contained and does not require a second download?  
+> What symbol in a payload's path name indicates it is a staged payload?
 
+Verified Metasploit's payload architecture and module naming rules to distinguish single (inline) payloads from multi-part staged payloads:
+- **Singles (`_` separator):** Self-contained payloads delivered in a single package (e.g., `windows/x64/shell_reverse_tcp`)—larger initial size, but higher reliability since no secondary stage download is required.
+- **Staged Payloads (`/` separator):** Split into a small initial **stager** that establishes a callback channel and downloads the larger **stage** (e.g., `linux/x86/meterpreter/reverse_tcp`)—smaller initial footprint, but dependent on a stable connection during stage transfer.
+
+**Answers:** `Singles` | `/`
 
 ## Metasploit Framework Fundamentals — TryHackMe Writeup
 **Date:** December 9, 2026 | **Path:** SOC Level 1 / Jr Penetration Tester | **Category:** Exploitation Frameworks

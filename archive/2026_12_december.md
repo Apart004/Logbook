@@ -3,7 +3,9 @@
 
 
 
-
+# December 10, 2026
+* Continued **Metasploit Framework Fundamentals** on TryHackMe (completed payload architecture & naming questions verifying `Singles` self-contained delivery and the `/` staged path separator)[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 # December 8, 2026
 * Completed **Vulnerability Assessment & Scanning (Best Practices & Operational Hygiene — 100%)** on TryHackMe, wrapping up phased scanning workflows, credentialed visibility, feed updates, manual false-positive verification, and baseline report comparisons[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#vulnerability-assessment--scanning-fundamentals--tryhackme-writeup)[cite: 1].
