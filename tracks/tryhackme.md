@@ -7,7 +7,28 @@
 
 
 
+### Task: Navigating `msfconsole` — Searching, Rankings & Module Inspection
+> How would you search for all exploit modules related to Apache?  
+> You found an interesting module in your search results listed as index number 3. What command would you use to view detailed information about it?  
+> What command would you use to go back from a module's context to the main `msf6 >` prompt?
 
+Practiced navigating `msfconsole` efficiently without memorizing full module paths:
+- **Console Ergonomics & Shell Execution:** Standard Linux commands (`whoami`, `ip -br a`) pass directly to the underlying shell, while console logging relies on `spool` instead of bash output redirection (`>`). Built-in `history`, `help <command>`, and Tab completion speed up command and path discovery.
+- **Filtered Searching:** Combined keywords with search filters (`type:exploit`, `platform:`, `cve:`, `name:`, plus `-` exclusions) to narrow down over 6,100 modules, using numeric result indices (`use 0`, `info 3`) to select or inspect modules directly and `back` to return to the global `msf6 >` prompt.
+- **Exploit Reliability Rankings & `info` Metadata:** Reviewed Metasploit's seven-tier ranking system (`Excellent`, `Great`, `Good`, `Normal`, `Average`, `Low`, `Manual`) and key `info` fields—including `Privileged` (whether successful exploitation grants `SYSTEM`/`root`), `Check supported` (non-destructive vulnerability verification prior to firing payloads), and `Available targets` (using `exploit/windows/smb/ms17_010_eternalblue` / `CVE-2017-0144` as a reference case).
+
+```bash
+msf6 > search type:exploit apache
+msf6 > info 3
+msf6 > back
+```
+
+**Answers:** `search type:exploit apache` | `info 3` | `back`
+
+---
+
+### Key Takeaways / Hardening
+- Checking `Check supported: Yes` and `Rank` inside `info <index>` before running an exploit avoids crashing unstable production services when a non-destructive check is available.
 
 ### Task: Payload Types & Path Naming Conventions (Singles vs. Staged)
 > What type of payload is self-contained and does not require a second download?  
