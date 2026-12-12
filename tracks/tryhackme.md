@@ -5,7 +5,29 @@
 
 
 
+### Task: Configuring Module Options, Payloads & Execution (`set`, `setg`, `exploit`, `check`)
+> How would you set the LPORT value to 6666?  
+> How would you set the global value for RHOSTS to 10.10.19.23?
 
+Worked through configuring and launching Metasploit modules from `show options` through execution:
+- **Core Parameters (`show options`):** Verified the three option sections—Module options (`RHOSTS`, `RPORT`), Payload options (`LHOST`, `LPORT`), and Exploit target (`set TARGET <id>` or `Automatic Target`), alongside `PAYLOAD` and post-exploitation `SESSION` IDs. Every parameter marked `Required: yes` must be populated before running.
+- **Local vs. Global Scope (`set` / `unset` vs. `setg` / `unsetg`):** Used `set` for module-specific options (`set LPORT 6666`) that clear when switching contexts (`back` / `use`), and `setg` for persistent session-wide targets (`setg RHOSTS 10.10.19.23`, `LHOST`) that carry across auxiliary scanners and exploit modules until cleared with `unsetg` or `unset all`.
+- **Payload Selection & Safe Execution:** Listed architecture-compatible payloads via `show payloads` and overrode defaults with `set PAYLOAD`. Validated target vulnerability non-destructively with `check` before firing `exploit` (or its alias `run`, plus `exploit -z` to immediately background new sessions).
+
+```bash
+msf6 exploit(windows/smb/ms17_010_eternalblue) > setg RHOSTS 10.10.19.23
+msf6 exploit(windows/smb/ms17_010_eternalblue) > set LPORT 6666
+msf6 exploit(windows/smb/ms17_010_eternalblue) > show options
+msf6 exploit(windows/smb/ms17_010_eternalblue) > check
+msf6 exploit(windows/smb/ms17_010_eternalblue) > exploit -z
+```
+
+**Answers:** `set LPORT 6666` | `setg RHOSTS 10.10.19.23`
+
+---
+
+### Key Takeaways / Hardening
+- Pair `setg` for static engagement parameters (`RHOSTS`, `LHOST`) with local `set` for module-specific ports and payloads, always re-checking `show options` (especially `LHOST` on VPN interfaces) and running `check` before launching exploits against sensitive targets.
 
 ### Task: Navigating `msfconsole` — Searching, Rankings & Module Inspection
 > How would you search for all exploit modules related to Apache?  

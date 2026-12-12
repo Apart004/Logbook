@@ -1,5 +1,7 @@
 
-
+# December 12, 2026
+* Continued **Metasploit Framework Fundamentals** on TryHackMe (completed module configuration and execution task covering `RHOSTS`/`RPORT`/`LHOST`/`LPORT`, local `set`/`unset` vs. global `setg`/`unsetg`, `show payloads`, `check`, and `exploit -z`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 # December 11, 2026
 * Continued **Metasploit Framework Fundamentals** on TryHackMe (completed `msfconsole` navigation, filtered module searching with `type:exploit`, 7-tier exploit rankings, `info` inspection, and `back` context switching). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
