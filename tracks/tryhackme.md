@@ -3,7 +3,21 @@
 
 
 
+### Task: Resetting Payloads & Backgrounding Sessions (`unset PAYLOAD`, `exploit -z`)
+> What command would you use to clear a set payload?  
+> What command do you use to launch an exploit module?  
+> You want to exploit a target but continue working in `msfconsole` immediately after the session opens. What flag do you add to the `exploit` command?
 
+Verified parameter reset and non-blocking session execution workflows in `msfconsole`:
+- **Clearing Parameters (`unset PAYLOAD`):** Clears a configured payload (or any individual module/payload parameter) back to its default state without flushing the rest of the datastore (`unset all`).
+- **Launching & Backgrounding (`exploit -z`):** Fires the configured exploit module (`exploit`, or its alias `run`) and passes `-z` to immediately send the newly opened Meterpreter or command shell session to the background—keeping you inside the `msfconsole` prompt to launch follow-up modules against additional targets.
+
+```bash
+msf6 exploit(windows/smb/ms17_010_eternalblue) > unset PAYLOAD
+msf6 exploit(windows/smb/ms17_010_eternalblue) > exploit -z
+```
+
+**Answers:** `unset PAYLOAD` | `exploit` | `-z`
 
 ### Task: Configuring Module Options, Payloads & Execution (`set`, `setg`, `exploit`, `check`)
 > How would you set the LPORT value to 6666?  

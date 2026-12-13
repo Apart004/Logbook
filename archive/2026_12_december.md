@@ -1,4 +1,27 @@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# December 13, 2026
+* Continued **Metasploit Framework Fundamentals** on TryHackMe (completed payload reset & execution questions covering `unset PAYLOAD`, `exploit`, and the `-z` session backgrounding flag)[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
+
 # December 12, 2026
 * Continued **Metasploit Framework Fundamentals** on TryHackMe (completed module configuration and execution task covering `RHOSTS`/`RPORT`/`LHOST`/`LPORT`, local `set`/`unset` vs. global `setg`/`unsetg`, `show payloads`, `check`, and `exploit -z`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
 * Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
