@@ -16,7 +16,9 @@
 
 
 
-
+# December 14, 2026
+* Completed **Metasploit Framework Fundamentals (Session Management & Post-Exploitation Bridges — 100%)** on TryHackMe, covering `background` (`CTRL+Z`), `sessions`, `sessions -i <id>`, `sessions -k 2` vs. `-K`, and routing `post/` modules via `SESSION` IDs[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 # December 13, 2026
 * Continued **Metasploit Framework Fundamentals** on TryHackMe (completed payload reset & execution questions covering `unset PAYLOAD`, `exploit`, and the `-z` session backgrounding flag)[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].

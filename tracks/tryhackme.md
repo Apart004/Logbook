@@ -1,7 +1,29 @@
 
 
 
+### Task: Managing Metasploit Sessions & Post-Exploitation Bridges
+> What command do you use to background a Meterpreter session and return to the `msfconsole` prompt?  
+> What flag do you use with the `sessions` command to interact with a specific session by ID?  
+> You have three active sessions. You need to terminate session 2 without affecting the others. What full command do you use?
 
+Reviewed multi-target session lifecycle management in `msfconsole` across Meterpreter, standard OS command shells, and Metasploit 6.4+ protocol-specific sessions (SMB, MSSQL, MySQL, PostgreSQL):
+- **Backgrounding & Listing Sessions:** Used `background` (or `CTRL+Z`) from an active `meterpreter >` or shell prompt to keep the connection alive while returning to `msfconsole`. Ran `sessions` to inspect active IDs, session types, privilege context (`NT AUTHORITY\SYSTEM`), and local-to-remote IP:port pairs, labeling sessions via `sessions -n <name> -i <id>` and assigning unique `LPORT` values across concurrent exploits.
+- **Interacting & Terminating:** Re-entered specific sessions using `sessions -i <id>`, terminated individual sessions cleanly with lowercase `sessions -k 2`, and noted that uppercase `sessions -K` terminates all active sessions at once.
+- **Post-Exploitation Integration:** Backgrounded Meterpreter sessions serve as reusable transport channels for `post/` modules by setting `SESSION <id>` before executing.
+
+```bash
+meterpreter > background
+msf6 > sessions
+msf6 > sessions -i 1
+msf6 > sessions -k 2
+```
+
+**Answers:** `background` | `-i` | `sessions -k 2`
+
+---
+
+### Key Takeaways / Hardening
+- Never confuse lowercase `sessions -k <id>` (kills a single session) with uppercase `sessions -K` (wipes all active sessions across an engagement), and always assign distinct `LPORT` listener ports when staging multiple simultaneous reverse shells.
 
 ### Task: Resetting Payloads & Backgrounding Sessions (`unset PAYLOAD`, `exploit -z`)
 > What command would you use to clear a set payload?  
