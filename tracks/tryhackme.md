@@ -1,6 +1,54 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Phishing & Social Engineering Fundamentals — TryHackMe Writeup
+**Date:** December 15, 2026 | **Path:** Jr Penetration Tester / SOC Level 1 | **Category:** Social Engineering / Penetration Testing
+
+### Summary
+Reviewed core phishing mechanics, delivery channels (email, SMS/smishing, voice/vishing, and spoofed web portals), attack scoping tiers (`Phishing`, `Spear Phishing`, and `Whaling`), and how ethical hackers simulate phishing campaigns to measure organizational human-layer susceptibility.
+
+**Tools / Artifacts:** Phishing Simulation Frameworks, Email / SMS / Voice Channels
+
+---
+
+### Task: Phishing Channels & Targeting Tiers (`Phishing`, `Spear Phishing`, `Whaling`)
+> What is the primary channel used during a smishing attack?  
+> You are a CEO and have just received a phishing email sent only to you. What type of phishing is this?
+
+Examined how social engineering attacks exploit human psychology and urgency rather than technical software flaws across multiple delivery channels and targeting scopes:
+- **Delivery Channels:** Standard email, SMS/text messages (**smishing**), voice calls (**vishing**), and spoofed credential-harvesting websites.
+- **Targeting Tiers:**
+  - **Phishing:** Broad, untargeted "cast a wide net" campaigns using generic lures (account alerts, invoices) for credential or malware wins at scale.
+  - **Spear Phishing:** Customized, reconnaissance-backed lures aimed at specific employees or teams (IT, HR, finance) to gain an initial network foothold.
+  - **Whaling:** Highly tailored spear phishing aimed directly at C-level executives and senior decision-makers (CEOs, CFOs) capable of authorizing wire transfers, exposing regulated data, or overriding security controls.
+- **Penetration Testing Value:** Simulated phishing exercises track open and click-through metrics across departments to pinpoint high-risk workflows and harden human defenses prior to real-world attacks.
+
+**Answers:** `sms` | `Whaling`
+
+---
+
+### Key Takeaways / Hardening
+- Executive targets (`Whaling`) require stricter out-of-band verification controls for wire transfers and credential resets, paired with continuous, role-based phishing simulation training to lower click-through rates across high-privilege departments.
+
 ### Task: Managing Metasploit Sessions & Post-Exploitation Bridges
 > What command do you use to background a Meterpreter session and return to the `msfconsole` prompt?  
 > What flag do you use with the `sessions` command to interact with a specific session by ID?  
