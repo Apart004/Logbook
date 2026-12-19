@@ -13,12 +13,69 @@
 
 
 
+### Task: Phishing Campaign Lifecycle, Metrics & Executive Reporting
+> Your campaign shows a credential entry rate of 6%. According to the benchmarks, what risk level does this represent?  
+> Which metric measures the percentage of users who open an attachment?  
+> A client has a click rate of 10%. Which single recommendation from the table would you give them?
+
+Mapped the end-to-end five-stage phishing simulation lifecycle—ensuring exercises stay legal, ethical, and actionable for decision-makers:
+- **1. Planning & Scoping:** Define mission objectives, target user groups, rules of engagement, legal sign-off, emergency contacts, and an explicit kill switch.
+- **2. Reconnaissance:** Restrict research strictly to public OSINT (company sites, press releases, LinkedIn, news) and document all sources.
+- **3. Scenario & Payload Development:** Build harmless, learning-focused lures (tracking links, simulated credential pages, benign attachments)—never live malware or real credential capture.
+- **4. Exploitation & Post-Exploitation:** Execute campaigns in controlled/staggered waves using lab-safe tooling (e.g., GoPhish) while monitoring real-time clicks, submissions, and reports.
+- **5. Reporting & Debriefing:** Translate raw metrics into anonymized, prioritized recommendations:
+  - **Open Rate** (~50–65% typical) → Targeted refresher training
+  - **Click Rate** (8–14% acceptable; >14% high risk) → `Focused security awareness training`
+  - **Credential Entry Rate** (<2% low; 2–5% moderate; >5% **`High risk`**) → Phishing site identification training, MFA implementation
+  - **Attachment Detonation Rate** (>5–7% suggests risk) → Safe attachment handling education, sandbox detonation
+  - **Reporting Rate (24h)** (>40% strong; 30–40% average; <30% low) → Reporting awareness campaign
+
+**Answers:** `High risk` | `Attachment Detonation Rate` | `Focused security awareness training`
+
+---
+
+### Key Takeaways / Hardening
+- A phishing simulation only creates value when anonymized raw metrics (click rates, credential entries, attachment detonations, 24h reporting rates) are mapped to clear risk benchmarks and concrete technical/human remediations (MFA, sandboxing, SPF/DKIM/DMARC, and targeted training).
 
 
+### Task: Technical Manipulation & Phishing Delivery Mechanisms
+> Which technique relies on users making a typo?  
+> Which three security measures help organisations defend against email spoofing? *(Alphabetical order, separated by commas)*
 
+Reviewed the technical mechanisms behind phishing campaigns—from domain spoofing and header forgery to credential harvesting and macro-enabled payload delivery:
+- **URL & Domain Manipulation:** Contrasted **URL masking** (disguising malicious targets behind trusted hyperlink text), **homograph attacks** (visual character swaps like `0` for `o` or Cyrillic/Unicode lookalikes), **typosquatting** (registering lookalike domains reliant on user typing errors, e.g., `tryhacme.com`), and URL shorteners.
+- **Email Spoofing & Authentication Defenses:** Because SMTP lacks built-in sender authentication, attackers forge `From` headers, spoof mobile display names, and alter `Reply-To`/`Return-Path` routing—defended through **DKIM** (DomainKeys Identified Mail), **DMARC** (Domain-based Message Authentication, Reporting, and Conformance), and **SPF** (Sender Policy Framework).
+- **Credential Harvesting & Delivery:** Analyzed login cloning portals that capture credentials before redirecting victims to the legitimate site, macro-enabled `.docm` VBA payloads triggered via `"Enable Content"` prompts, and core offensive/simulation tooling (**GoPhish**, **EvilNginx** for MFA-bypassing reverse-proxy token capture, and **Social Engineering Toolkit / SET**).
 
+**Answers:** `Typosquatting` | `DKIM, DMARC, SPF`
 
+---
 
+### Key Takeaways / Hardening
+- Visually inspecting hyperlinks isn't enough when homograph characters, URL shorteners, and display-name spoofing obscure true destinations; pair strict **SPF, DKIM, and DMARC** enforcement with phishing-resistant MFA (FIDO2/WebAuthn) to defeat reverse-proxy toolkits like EvilNginx.
+
+### Task: Social Engineering Principles & Cognitive Biases in Phishing
+> You receive an email stating that a special offer for the new iPhone will expire in 24 hours if you don't act now. Which principle is being used?  
+> An executive requests sensitive data via email, emphasising their position within the company. Which principle is being used?  
+> You receive a message promising exclusive access to a new product no one else knows about if you click on a link. Which principle is being used?  
+> You receive an email claiming that your account credentials were found in a recent data breach. Which principle is being used?
+
+Analyzed the six psychological triggers and three core cognitive biases that attackers weaponize to bypass technical scrutiny during phishing campaigns:
+- **Social Engineering Principles:**
+  - **Scarcity:** Triggers FOMO and loss aversion through artificial limits (*"limited seats"*, *"last chance"*).
+  - **Urgency:** Imposes strict countdowns (*"within 24 hours"*, *"expires soon"*) so speed overrides verification.
+  - **Authority:** Leverages executive titles or official departments (IT, HR, Finance) to induce automatic compliance.
+  - **Fear:** Weaponizes alarm and threat (*"breach"*, *"suspicious login"*) to provoke panicked remediation clicks.
+  - **Curiosity:** Exploits information gaps with vague, exclusive hooks (*"confidential roadmap"*, *"exclusive access"*).
+  - **Trust:** Mimics familiar brands, routines, or colleagues to lower baseline skepticism.
+- **Cognitive Biases:** **Overconfidence bias** (believing technical expertise grants immunity), **Confirmation bias** (accepting messages that match expected events like a pending bank alert), and **Authority bias** (deferring without question to senior leadership).
+
+**Answers:** `Urgency` | `Authority` | `Curiosity` | `Fear`
+
+---
+
+### Key Takeaways / Hardening
+- Effective phishing simulations pair realistic psychological pretexts (such as **Authority** and **Urgency**) with security awareness training that teaches employees to pause on high-emotion triggers and verify requests via secondary, trusted channels.
 
 ## Phishing & Social Engineering Fundamentals — TryHackMe Writeup
 **Date:** December 15, 2026 | **Path:** Jr Penetration Tester / SOC Level 1 | **Category:** Social Engineering / Penetration Testing

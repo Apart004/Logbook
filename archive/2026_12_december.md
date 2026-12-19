@@ -7,14 +7,22 @@
 
 
 
+# December 19, 2026
+* Completed **Phishing & Social Engineering Fundamentals (Campaign Lifecycle, Metrics & Executive Reporting)** on TryHackMe, covering the 5-stage simulation workflow (Planning & Scoping through Reporting & Debriefing) and benchmarked risk metrics (`High risk` credential entry, `Attachment Detonation Rate`, `Focused security awareness training`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#phishing--social-engineering-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 
+# December 18, 2026
+* Continued **Phishing & Social Engineering Fundamentals** on TryHackMe (completed technical manipulation task covering URL masking, homograph attacks, `Typosquatting`, SMTP spoofing defenses `DKIM, DMARC, SPF`, login cloning, `.docm` macros, and GoPhish/EvilNginx/SET tooling). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#phishing--social-engineering-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
+# December 16, 2026
+* Continued **Phishing & Social Engineering Fundamentals** on TryHackMe (completed psychological principles & cognitive biases task mapping `Urgency`, `Authority`, `Curiosity`, and `Fear` scenarios). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#phishing--social-engineering-fundamentals--tryhackme-writeup)[cite: 1].
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
-
-
-
-
+# December 15, 2026
+* Started **Phishing & Social Engineering Fundamentals** on TryHackMe (completed introductory task covering email, smishing, and vishing channels alongside `Phishing`, `Spear Phishing`, and `Whaling` targeting tiers). Logged in [`tracks/tryhackme.md`](../tracks/tryhackme.md#phishing--social-engineering-fundamentals--tryhackme-writeup).
+* Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].
 
 # December 14, 2026
 * Completed **Metasploit Framework Fundamentals (Session Management & Post-Exploitation Bridges — 100%)** on TryHackMe, covering `background` (`CTRL+Z`), `sessions`, `sessions -i <id>`, `sessions -k 2` vs. `-K`, and routing `post/` modules via `SESSION` IDs[cite: 1]. Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#metasploit-framework-fundamentals--tryhackme-writeup)[cite: 1].
