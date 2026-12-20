@@ -5,8 +5,13 @@
 
 
 
+# December 20, 2026
+Focus: TryHackMe — Spear-Phishing & Credential Harvesting Lab
 
+-What I did (TryHackMe): Completed a practical spear-phishing lab on TryHackMe using the Social-Engineer Toolkit (SET) and Rainloop. Set up a custom HTML credential harvester on port 80 mapped to a typosquatted domain (tryacounting.thm), spoofed an internal sender alias (support@tryaccounting.thm), and crafted a password-expiration pretext targeting bob@tryaccounting.thm to capture POSTed credentials.
+-Takeaway (TryHackMe): Email spoofing paired with convincing OSINT-backed pretexts and typosquatted domains easily bypasses human scrutiny—making SPF/DKIM/DMARC enforcement, phishing-resistant MFA, and strict sender verification critical defensive controls.
 
+-Daily Outcome: Completed THM spear-phishing credential harvesting exercise. Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, and LeetCode tracks on hold.
 # December 19, 2026
 * Completed **Phishing & Social Engineering Fundamentals (Campaign Lifecycle, Metrics & Executive Reporting)** on TryHackMe, covering the 5-stage simulation workflow (Planning & Scoping through Reporting & Debriefing) and benchmarked risk metrics (`High risk` credential entry, `Attachment Detonation Rate`, `Focused security awareness training`). Appended to [`tracks/tryhackme.md`](../tracks/tryhackme.md#phishing--social-engineering-fundamentals--tryhackme-writeup)[cite: 1].
 * Note ongoing/paused tracks: Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, Codelivly SOC Path, and LeetCode tracks on hold[cite: 1].

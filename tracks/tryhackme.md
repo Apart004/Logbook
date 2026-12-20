@@ -11,7 +11,11 @@
 
 
 
+# December 20, 2026
+Focus: Phishing & Social Engineering — Spear-Phishing Credential Harvester (SET)
 
+-What I did: Completed a practical spear-phishing lab on TryHackMe using the Social-Engineer Toolkit (SET) and Rainloop. Set up a custom HTML credential harvester on port 80 mapped to a typosquatted domain (tryacounting.thm), spoofed an internal sender alias (support@tryaccounting.thm), and crafted a password-expiration pretext targeting bob@tryaccounting.thm to capture POSTed credentials.
+-Takeaway: Email spoofing paired with convincing OSINT-backed pretexts and typosquatted domains easily bypasses human scrutiny—making SPF/DKIM/DMARC enforcement, phishing-resistant MFA, and strict sender verification critical defensive controls.
 
 ### Task: Phishing Campaign Lifecycle, Metrics & Executive Reporting
 > Your campaign shows a credential entry rate of 6%. According to the benchmarks, what risk level does this represent?  
