@@ -9,7 +9,11 @@
 
 
 
+# December 21, 2026
+Focus: Wireless Networking & Security Fundamentals (Room Kickoff)
 
+-What I did: Started a new TryHackMe room covering wireless networking and security fundamentals. Reviewed the core learning objectives: RF communication basics, key wireless protocols (Wi-Fi, Bluetooth, NFC, RFID), common wireless attack vectors, and baseline defensive hardening measures.
+-Takeaway: Unlike wired networks constrained by physical ports, wireless technologies broadcast over shared radio frequencies—making strong encryption, authentication, and physical/RF boundary monitoring essential to prevent interception and unauthorized access.
 
 # December 20, 2026
 Focus: Phishing & Social Engineering — Spear-Phishing Credential Harvester (SET)

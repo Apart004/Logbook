@@ -3,7 +3,13 @@
 
 
 
+# December 21, 2026
+Focus: TryHackMe — Wireless Networking & Security Kickoff
 
+-What I did (TryHackMe): Started a new TryHackMe room covering wireless networking and security fundamentals. Reviewed the core learning objectives: RF communication basics, key wireless protocols (Wi-Fi, Bluetooth, NFC, RFID), common wireless attack vectors, and baseline defensive hardening measures.
+-Takeaway (TryHackMe): Unlike wired networks constrained by physical ports, wireless technologies broadcast over shared radio frequencies—making strong encryption, authentication, and physical/RF boundary monitoring essential to prevent interception and unauthorized access.
+
+-Daily Outcome: Kicked off THM Wireless Networking & Security room. Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, and LeetCode tracks on hold.
 
 # December 20, 2026
 Focus: TryHackMe — Spear-Phishing & Credential Harvesting Lab
