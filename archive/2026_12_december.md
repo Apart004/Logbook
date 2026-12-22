@@ -1,7 +1,13 @@
 
 
 
+# December 22, 2026
+Focus: TryHackMe — Wireless Networking & Security (Evil Twin)
 
+-What I did (TryHackMe): Continued the Wireless Networking & Security room on TryHackMe, analyzing rogue access point vectors including Evil Twin attacks. Reviewed how attackers clone legitimate SSIDs to lure client devices into connecting, enabling Man-in-the-Middle (MitM) traffic interception and captive portal credential harvesting.
+-Takeaway (TryHackMe): SSIDs alone provide zero trust or authenticity—defending against Evil Twin attacks requires strong mutual authentication (e.g., WPA3-Enterprise / 802.1X), Wireless Intrusion Prevention Systems (WIPS), and VPN usage on untrusted public networks.
+
+-Daily Outcome: Completed Evil Twin attack scenario in THM Wireless Networking & Security room. Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, and LeetCode tracks on hold.
 
 # December 21, 2026
 Focus: TryHackMe — Wireless Networking & Security Kickoff
