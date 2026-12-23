@@ -5,7 +5,11 @@
 
 
 
+# December 23, 2026
+Focus: Malware Fundamentals — Malware Categories & Incident Scenarios
 
+-What I did: Studied core malware categories on TryHackMe—including Adware, Spyware, Ransomware, Wipers, C2 malware, Data Stealers, Keyloggers, and Cryptominers—mapping each to its primary purpose, host/network indicators, and real-world examples (e.g., WannaCry, Lumma Stealer, Emotet, Coinhive). Completed scenario-based triage questions identifying Cryptominers via sustained CPU spikes and Ransomware via file encryption and extortion notes.
+-Takeaway: Recognizing behavioral indicators (e.g., sustained high CPU usage, unexpected outbound C2 beaconing, mass file modification/encryption) lets L1 analysts classify malware families rapidly before full reverse engineering begins.
 
 # December 22, 2026
 Focus: Wireless Networking & Security — Evil Twin Attacks
