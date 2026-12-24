@@ -3,7 +3,11 @@
 
 
 
+# December 24, 2026
+Focus: Malware Fundamentals — Adware & Data Stealer Triage
 
+-What I did: Continued the Malware Categories task on TryHackMe, completing scenario-based triage questions distinguishing Adware (unwanted background pop-ups without data theft or encryption) from Data Stealers (silent harvesting and exfiltration of sensitive internal documents).
+-Takeaway: Differentiating low-impact noise (adware) from high-severity exfiltration threats (data stealers) is critical for L1 prioritization—unauthorized outbound data transfers require immediate containment and credential rotation.
 
 # December 23, 2026
 Focus: Malware Fundamentals — Malware Categories & Incident Scenarios

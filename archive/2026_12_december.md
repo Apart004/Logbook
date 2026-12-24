@@ -12,7 +12,13 @@
 
 
 
+# December 24, 2026
+Focus: TryHackMe — Malware Categories (Adware & Data Stealer)
 
+-What I did (TryHackMe): Continued the Malware Categories task on TryHackMe, completing scenario-based triage questions distinguishing Adware (unwanted background pop-ups without data theft or encryption) from Data Stealers (silent harvesting and exfiltration of sensitive internal documents).
+-Takeaway (TryHackMe): Differentiating low-impact noise (adware) from high-severity exfiltration threats (data stealers) is critical for L1 prioritization—unauthorized outbound data transfers require immediate containment and credential rotation.
+
+-Daily Outcome: Completed Adware and Data Stealer scenario questions in THM Malware Categories task. Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, and LeetCode tracks on hold.
 
 # December 23, 2026
 Focus: TryHackMe — Malware Categories & Scenario Triage
