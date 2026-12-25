@@ -3,6 +3,31 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# December 25, 2026
+Focus: Malware Fundamentals — Real-World Case Studies (RedLine, QakBot, Agent Tesla)
+
+-What I did: Analyzed real-world malware case studies on TryHackMe, mapping RedLine Stealer (keylogger/infostealer), QakBot (modular C2 RAT and ransomware loader), and Agent Tesla (keylogging, screenshot capture, and credential exfiltration) to their respective MITRE ATT&CK tactics (TA0002 Execution, TA0006 Credential Access, TA0010 Exfiltration, TA0011 Command and Control).
+-Takeaway: Mapping malware families to MITRE ATT&CK tactics shifts L1 analysis beyond static signatures—allowing defenders to recognize multi-stage behavior (e.g., phishing loaders turning into C2 beacons and credential theft) and contain incidents earlier in the kill chain.
+
 # December 24, 2026
 Focus: Malware Fundamentals — Adware & Data Stealer Triage
 
