@@ -16,7 +16,11 @@
 
 
 
+# December 26, 2026
+Focus: Malware Fundamentals — Mobile Spyware & Zero-Click Exploits (Pegasus)
 
+-What I did: Completed the mobile spyware triage scenario on TryHackMe, identifying NSO Group's Pegasus spyware. Reviewed how zero-click exploits (such as iMessage attachment parser vulnerabilities like FORCEDENTRY) achieve initial access and privilege escalation without user interaction to harvest call logs, SMS messages, audio, and device location.
+-Takeaway: Zero-click mobile exploits bypass user-awareness training entirely—defending against them requires rapid OS patching, hardened lockdown modes, and network-level anomaly monitoring rather than relying solely on phishing detection.
 
 
 
