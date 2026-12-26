@@ -8,7 +8,13 @@
 
 
 
+# December 26, 2026
+Focus: TryHackMe — Mobile Spyware Case Study (Pegasus)
 
+-What I did (TryHackMe): Completed the mobile spyware triage scenario on TryHackMe, identifying NSO Group's Pegasus spyware. Reviewed how zero-click exploits (such as iMessage attachment parser vulnerabilities like FORCEDENTRY) achieve initial access and privilege escalation without user interaction to harvest call logs, SMS messages, audio, and device location.
+-Takeaway (TryHackMe): Zero-click mobile exploits bypass user-awareness training entirely—defending against them requires rapid OS patching, hardened lockdown modes, and network-level anomaly monitoring rather than relying solely on phishing detection.
+
+-Daily Outcome: Completed Pegasus zero-click spyware scenario in THM Malware module. Manual Wazuh SOC Lab rebuild ongoing; SentinelX, GATE CSE, and LeetCode tracks on hold.
 
 # December 25, 2026
 Focus: TryHackMe — Malware Case Studies & MITRE ATT&CK Mapping
